@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testimonial &amp; Review Request Script Generator — Ask Clients the Honest Way by CreatorLab Tools</title>
+  <meta name="description" content="Generate polite testimonial and review request scripts for freelancers and agencies: email, DM, short ask, video testimonial questions and a gentle follow-up for Google, Upwork, LinkedIn or video. Honest requests only — never fake or incentivized reviews. Demo mode in English + Bangla, bring your own Gemini or OpenAI key for any language." />
+  <meta name="keywords" content="testimonial request generator, review request script, ask client for testimonial, google review request email, upwork feedback request, linkedin recommendation request, video testimonial script, freelancer tools" />
+  <meta property="og:title" content="Testimonial &amp; Review Request Script Generator — Ask Without Being Awkward" />
+  <meta property="og:description" content="Client + project result in: email, DM, short ask, video testimonial questions and follow-up out. Honest reviews only, no fake or incentivized reviews." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff0000'/%3E%3Cpath d='M40 30l35 20-35 20z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Testimonial and Review Request Script Generator home">
+      <span class="play" aria-hidden="true">▶</span>
+      <span>Testimonial Request <strong>Generator</strong></span>
+    </a>
+    <div class="top-actions">
+      <span id="modeBadge" class="badge badge-demo">🟡 Free Demo Mode</span>
+      <a class="buy-btn" href="https://creatorlabtools.gumroad.com/l/testimonial-request-generator" target="_blank" rel="noopener">Get Source Code — $15</a>
+      <button id="openSettings" class="btn btn-ghost" type="button">⚙ Settings / API Key</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">BY CREATORLAB TOOLS · FOR FREELANCERS &amp; AGENCIES</p>
+      <h1>Ask for the review <span>without being awkward.</span></h1>
+      <p class="sub">Enter your client, the project and the real result — get a polite email, a DM, a two-line short ask, video testimonial questions and one gentle follow-up. Honest words, in your client's own voice.</p>
+      <a class="buy-btn" href="https://creatorlabtools.gumroad.com/l/testimonial-request-generator" target="_blank" rel="noopener">Get the source code — $15 once →</a>
+    </section>
+    <section class="panel" aria-labelledby="generatorTitle">
+      <h2 id="generatorTitle" class="sr-only">Testimonial and review request script generator</h2>
+      <form id="generatorForm">
+        <div class="grid">
+          <label class="field"><span>Your name (optional)</span>
+            <input id="yourName" type="text" maxlength="80" placeholder="e.g. Alex Rahman" /></label>
+          <label class="field"><span>Client name *</span>
+            <input id="clientName" type="text" maxlength="80" placeholder="e.g. Sarah" required /></label>
+          <label class="field"><span>Client company (optional)</span>
+            <input id="clientCompany" type="text" maxlength="100" placeholder="e.g. Bloom Bakery" /></label>
+          <label class="field"><span>Project / service you delivered *</span>
+            <input id="project" type="text" maxlength="160" placeholder="e.g. new website and online ordering" required /></label>
+          <label class="field field-wide"><span>Real project result *</span>
+            <textarea id="projectResult" rows="3" maxlength="500" placeholder="e.g. online orders doubled in the first month and the team saves about 5 hours a week on phone orders" required></textarea>
+            <small>Only facts you can back up. The scripts ask the client to describe the result in their own words — they never write a fake review for them.</small></label>
+          <label class="field"><span>Where should they leave it?</span>
+            <select id="platform">
+              <option>Google Review</option>
+              <option>Upwork Feedback</option>
+              <option>LinkedIn Recommendation</option>
+              <option>Video Testimonial</option>
+              <option>Website / Portfolio Testimonial</option>
+              <option>Fiverr Review</option>
+            </select></label>
+          <label class="field"><span>Review / profile link (optional)</span>
+            <input id="reviewLink" type="text" maxlength="300" placeholder="Paste your Google review link, Upwork profile, etc." />
+            <small>Leave blank and the scripts show a [paste your link here] placeholder.</small></label>
+          <label class="field"><span>Relationship with this client</span>
+            <select id="relationship">
+              <option>Happy client — project just finished</option>
+              <option>Long-term client</option>
+              <option>Repeat client</option>
+              <option>Agency partner</option>
+              <option>Past client — reconnecting</option>
+              <option>First project together</option>
+            </select></label>
+          <label class="field"><span>When are you asking?</span>
+            <select id="timing">
+              <option>Right after delivery</option>
+              <option>About a week after delivery</option>
+              <option>After a measurable result</option>
+              <option>At project wrap-up call</option>
+            </select></label>
+          <label class="field"><span>Incentive approach</span>
+            <select id="incentiveApproach">
+              <option>No incentive — honest review only (recommended)</option>
+              <option>Thank-you message only, nothing in return</option>
+              <option>I was planning a discount or gift for a review</option>
+            </select>
+            <small>Discounts, gifts or payment tied to a review can violate Google, Upwork, Fiverr and LinkedIn policy. This tool never puts an incentive in your scripts.</small></label>
+          <label class="field"><span>Incentive note (optional, for the check)</span>
+            <input id="incentiveNote" type="text" maxlength="200" placeholder="e.g. none — or describe what you had in mind" />
+            <small>Used only by the honesty check below. It is never promised to the client.</small></label>
+          <label class="field"><span>Language</span>
+            <select id="language">
+              <option>English</option><option>Bangla</option><option>Hindi</option><option>Spanish</option>
+              <option>Arabic</option><option>Portuguese</option><option>French</option><option>German</option>
+              <option>Indonesian</option><option>Urdu</option><option>Turkish</option><option>Russian</option>
+            </select></label>
+          <label class="field"><span>Tone</span>
+            <select id="tone">
+              <option>Friendly &amp; professional</option>
+              <option>Warm &amp; casual</option>
+              <option>Confident &amp; direct</option>
+              <option>Formal</option>
+            </select></label>
+        </div>
+        <div class="samples" aria-label="Example clients">
+          <span>Try:</span>
+          <button type="button" class="chip" data-sample="0">Bakery website → Google</button>
+          <button type="button" class="chip" data-sample="1">Logo client → Upwork</button>
+          <button type="button" class="chip" data-sample="2">Bangla agency client → LinkedIn</button>
+        </div>
+        <div class="mode-row">
+          <span id="modeBadge2" class="badge badge-demo">🟡 Free Demo Mode</span>
+          <span class="fineprint" style="margin:0">Add your Gemini/OpenAI key in Settings to switch to Live AI.</span>
+        </div>
+        <button id="generateBtn" class="btn btn-primary" type="submit">Generate My Request Scripts →</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+        <div class="honest-note">★ Honest reviews only: this tool helps you <strong>ask</strong> — it never writes a fake testimonial for a client to post, never asks for a 5-star rating, and never offers a discount, gift or payment in exchange for a review. Always follow the platform's review policy.</div>
+        <p class="fineprint">No API key? Demo mode works instantly (English + Bangla). Add your own Gemini or OpenAI key in Settings and the scripts can be written in any language — English, Bangla, Hindi, Spanish, Arabic, Portuguese, French and more. Your key stays in your browser.</p>
+      </form>
+    </section>
+    <section id="resultsSection" class="results hidden" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">Your testimonial request pack</h2>
+          <p id="resultsMeta">Send one ask, then at most one gentle follow-up. No pressure, no incentive, no script for them to copy.</p>
+        </div>
+        <div class="results-actions">
+          <button id="regenerate" class="btn btn-ghost" type="button">↻ Regenerate</button>
+          <button id="copyAll" class="btn btn-ghost" type="button">Copy full pack</button>
+          <button id="downloadTxt" class="btn btn-ghost" type="button">Download .txt</button>
+        </div>
+      </div>
+      <div id="results" class="pack-grid"></div>
+      <p class="fineprint">Ask only real clients about real work, let them use their own words (including anything that could have been better), and get permission before using their name, logo, photo or video publicly. Platform rules differ — Google, Upwork, Fiverr and LinkedIn all restrict incentivized or fake reviews; check the current policy for the platform you pick. This tool gives wording help, not legal advice.</p>
+    </section>
+    <section class="features">
+      <article><h3>Make it easy, not pushy</h3><p>One clear link, two minutes of their time, and a graceful “no problem at all” if they are busy.</p></article>
+      <article><h3>Their words, not yours</h3><p>Open questions about the problem, the process and the result — so the testimonial sounds like a human, because it is one.</p></article>
+      <article><h3>Your key, your control</h3><p>Bring your own Gemini or OpenAI key. No account, no subscription, no server storing your key. Demo mode is free forever.</p></article>
+    </section>
+    <section class="more-tools" aria-labelledby="moreToolsTitle">
+      <h2 id="moreToolsTitle">More Creator Tools</h2>
+      <p>Simple AI tools for creators and freelancers — one-time payment or free, no subscriptions, you own the source code.</p>
+      <div class="tool-grid">
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">
+          <strong>Freelance Rate Calculator</strong><span>What should you charge per hour? Hourly rate, day rate, retainer and packages.</span><em>Free tool in the store →</em></a>
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/kpjxpf" target="_blank" rel="noopener">
+          <strong>Sponsorship Pitch Email Maker</strong><span>Pitch emails, follow-ups and a media kit for brand deals.</span><em>Source code · $19 once →</em></a>
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">
+          <strong>CreatorLab Tools Store</strong><span>Every freelancer, agency and creator tool — free downloads and paid source code.</span><em>Browse all tools →</em></a>
+      </div>
+      <p class="fineprint">Browse everything, including free downloads, at the <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">CreatorLab Tools store</a>.</p>
+    </section>
+  </main>
+  <footer>
+    Testimonial &amp; Review Request Script Generator · A tool by
+    <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">CreatorLab Tools</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/kpjxpf" target="_blank" rel="noopener">Sponsorship Pitch Maker</a>
+    · <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">All Tools</a>
+  </footer>
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Settings / API Key</h2>
+        <button id="closeSettings" class="icon-btn" type="button" aria-label="Close settings">×</button>
+      </div>
+      <p class="muted">Your key is saved only in this browser's localStorage and is sent directly to the provider you choose. Never share your key with anyone. The badge in the header shows 🟢 Live AI Active when a key is saved, or 🟡 Free Demo Mode when it is not.</p>
+      <label class="field"><span>AI provider</span>
+        <select id="provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select></label>
+      <label class="field"><span>API key</span>
+        <span class="key-row">
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key" />
+          <button id="toggleKey" class="btn btn-ghost" type="button">Show</button>
+        </span></label>
+      <label class="field"><span>Model (advanced)</span>
+        <input id="model" type="text" autocomplete="off" />
+        <small id="modelHint">Default: gemini-2.5-flash (falls back to gemini-1.5-flash if unavailable). Change only if your provider account uses a different model.</small></label>
+      <div class="modal-actions">
+        <button id="clearKey" class="btn btn-danger-ghost" type="button">Remove key</button>
+        <button id="saveSettings" class="btn btn-primary" type="button">Save settings</button>
+      </div>
+      <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="fineprint">Get a free Gemini key from Google AI Studio (aistudio.google.com → Get API key), or an OpenAI key from the OpenAI platform. Provider usage charges, if any, are billed by that provider to your account.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
